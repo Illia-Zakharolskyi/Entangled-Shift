@@ -256,8 +256,8 @@ Transform:
   m_LocalScale: {x: 1, y: 0.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3405100889663111259}
   - {fileID: 438255706152270030}
+  - {fileID: 3405100889663111259}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &8822199118115077309
@@ -320,17 +320,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a15a4469c006bf245bc4e342c72b1c4f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Chest
+  _events: {fileID: 11400000, guid: a892967159f37b04a829932d8ffe2adf, type: 2}
+  <Data>k__BackingField: {fileID: 11400000, guid: b96578290d4c5624c8a8607b0002623b, type: 2}
+  <Type>k__BackingField: 0
+  <Shape>k__BackingField: 0
+  IsWallBuilt: 0
   _chestPanel: {fileID: 0}
   _slotsParent: {fileID: 0}
-  _events: {fileID: 11400000, guid: 19ea044dcac8d644ab921bd9f3a16374, type: 2}
-  _inventEvents: {fileID: 11400000, guid: a892967159f37b04a829932d8ffe2adf, type: 2}
+  _uiEvents: {fileID: 11400000, guid: 19ea044dcac8d644ab921bd9f3a16374, type: 2}
   _data: {fileID: 11400000, guid: 3598e74f01d39454a849e7500ae52b34, type: 2}
   _audio: {fileID: 8300000, guid: b1d078e3ffd4900468437d0da828311c, type: 3}
-  <_top>k__BackingField: {fileID: 3405100889663111259}
+  <Top>k__BackingField: {fileID: 3405100889663111259}
   _chestEvents: {fileID: 11400000, guid: 6fe785ed9ac57fa4caff7172e5631b52, type: 2}
   _chestItemData: {fileID: 11400000, guid: b96578290d4c5624c8a8607b0002623b, type: 2}
   _itemEvents: {fileID: 11400000, guid: 31be3aecd16b31146b8dfd3994a365f2, type: 2}
   _capacity: 36
+  _animationDestroyDuration: 0.25
+  _animationDestroyDropHeight: 0.1
 --- !u!1 &2656407351883172198
 GameObject:
   m_ObjectHideFlags: 0

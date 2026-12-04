@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BuildableItemData
   _id: ceilingtriangle
   _showName: Ceiling Triangle
-  _icon: {fileID: 21300000, guid: 4d13ef73270ab594bb76e59c445d6c44, type: 3}
+  _icon: {fileID: 21300000, guid: 32887c4cab1c4f145889dc97ffd218c7, type: 3}
   _isStackable: 1
   _maxStackSize: 64
   _description: 

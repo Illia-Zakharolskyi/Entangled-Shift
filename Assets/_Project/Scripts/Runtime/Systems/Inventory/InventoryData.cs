@@ -1,8 +1,12 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "InventoryData", menuName = "Scriptable Objects/InventoryData")]
-public class InventoryData : ScriptableObject
+namespace EntangledShift.Runtime.Inventory
 {
-    public InventorySlot activeSlot;
-    public InventorySlotUI activeSlotUI;
+
+    [CreateAssetMenu(fileName = "InventoryData", menuName = "Scriptable Objects/InventoryData")]
+    public class InventoryData : ScriptableObject
+    {
+        public InventorySlot activeSlot;
+        public InventorySlotUI activeSlotUI;
+    }
 }

@@ -1,10 +1,13 @@
 using System;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "ChestEvents", menuName = "Scriptable Objects/ChestEvents")]
-public class ChestEvents : ScriptableObject
+namespace EntangledShift.Runtime.Item
 {
-    public event Action<Chest> OnChestInteract;
+    [CreateAssetMenu(fileName = "ChestEvents", menuName = "Scriptable Objects/ChestEvents")]
+    public class ChestEvents : ScriptableObject
+    {
+        public event Action<Chest> OnChestInteract;
 
-    public void InvokeChestInteract(Chest chest) => OnChestInteract?.Invoke(chest);
+        public void InvokeChestInteract(Chest chest) => OnChestInteract?.Invoke(chest);
+    }
 }

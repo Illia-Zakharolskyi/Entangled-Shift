@@ -2,84 +2,87 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-public class InventoryDragAndDrop : MonoBehaviour
+namespace EntangledShift.Runtime.Inventory
 {
-    [SerializeField] private InventoryEvents _events;
-    [SerializeField] private Image dragIcon;
-    [SerializeField] private Canvas _canvas;
-    [SerializeField] private Transform _parent;
-
-    private InventorySlotUI _currSlot;
-    private Actions.UIActions _action;
-
-
-    #region MonoBehaviour Methods
-    private void Awake()
+    public class InventoryDragAndDrop : MonoBehaviour
     {
-        Actions a = new();
-        a.Enable();
-        _action = a.UI;
-    }
+        [SerializeField] private InventoryEvents _events;
+        [SerializeField] private Image dragIcon;
+        [SerializeField] private Canvas _canvas;
+        [SerializeField] private Transform _parent;
 
-    private void OnEnable()
-    {
-        _events.OnSlotStartDrag += HandleStartDrag;
-        _events.OnSlotDragging += HandleDragging;
-        _events.OnSlotEndDrag += HandleEndDrag;
-    }
+        private InventorySlotUI _currSlot;
+        private Actions.UIActions _action;
 
-    private void OnDisable()
-    {
-        _action.Disable();
-        _events.OnSlotStartDrag -= HandleStartDrag;
-        _events.OnSlotDragging -= HandleDragging;
-        _events.OnSlotEndDrag -= HandleEndDrag;
 
-    }
-    #endregion
-
-    private void HandleStartDrag(InventorySlotUI slot)
-    {
-        if (!HasItemInSlot(slot))
+        #region MonoBehaviour Methods
+        private void Awake()
         {
-            return;
+            Actions a = new();
+            a.Enable();
+            _action = a.UI;
         }
 
-        _currSlot = slot;
-
-        dragIcon.transform.SetParent(_canvas.transform);
-        dragIcon.transform.SetAsLastSibling();
-
-        dragIcon.sprite = GetSlotSprite(slot);
-        dragIcon.raycastTarget = false;
-        dragIcon.gameObject.SetActive(true);
-        dragIcon.transform.position = Mouse.current.position.ReadValue();
-    }
-
-    private void HandleDragging()
-    {
-        if (_currSlot == null)
+        private void OnEnable()
         {
-            return;
+            _events.OnSlotStartDrag += HandleStartDrag;
+            _events.OnSlotDragging += HandleDragging;
+            _events.OnSlotEndDrag += HandleEndDrag;
         }
 
-        dragIcon.transform.position = _action.Point.ReadValue<Vector2>();
-    }
+        private void OnDisable()
+        {
+            _action.Disable();
+            _events.OnSlotStartDrag -= HandleStartDrag;
+            _events.OnSlotDragging -= HandleDragging;
+            _events.OnSlotEndDrag -= HandleEndDrag;
 
-    private void HandleEndDrag(InventorySlotUI slot)
-    {
-        _currSlot = null;
-        dragIcon.gameObject.SetActive(false);
-        dragIcon.sprite = null;
-        dragIcon.transform.SetParent(_parent);
-    }
+        }
+        #endregion
 
-    private bool HasItemInSlot(InventorySlotUI slot)
-    {
-        return slot.Icon.enabled && slot.Icon.sprite != null;
-    }
-    private Sprite GetSlotSprite(InventorySlotUI slot)
-    {
-        return slot.Icon.sprite;
+        private void HandleStartDrag(InventorySlotUI slot)
+        {
+            if (!HasItemInSlot(slot))
+            {
+                return;
+            }
+
+            _currSlot = slot;
+
+            dragIcon.transform.SetParent(_canvas.transform);
+            dragIcon.transform.SetAsLastSibling();
+
+            dragIcon.sprite = GetSlotSprite(slot);
+            dragIcon.raycastTarget = false;
+            dragIcon.gameObject.SetActive(true);
+            dragIcon.transform.position = Mouse.current.position.ReadValue();
+        }
+
+        private void HandleDragging()
+        {
+            if (_currSlot == null)
+            {
+                return;
+            }
+
+            dragIcon.transform.position = _action.Point.ReadValue<Vector2>();
+        }
+
+        private void HandleEndDrag(InventorySlotUI slot)
+        {
+            _currSlot = null;
+            dragIcon.gameObject.SetActive(false);
+            dragIcon.sprite = null;
+            dragIcon.transform.SetParent(_parent);
+        }
+
+        private bool HasItemInSlot(InventorySlotUI slot)
+        {
+            return slot.Icon.enabled && slot.Icon.sprite != null;
+        }
+        private Sprite GetSlotSprite(InventorySlotUI slot)
+        {
+            return slot.Icon.sprite;
+        }
     }
 }

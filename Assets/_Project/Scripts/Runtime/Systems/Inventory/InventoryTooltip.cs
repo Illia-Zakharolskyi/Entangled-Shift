@@ -1,59 +1,62 @@
 using TMPro;
 using UnityEngine;
 
-public class InventoryTooltip : MonoBehaviour
+namespace EntangledShift.Runtime.Inventory
 {
-    [SerializeField] private GameObject _inventoryPanel;
-    [SerializeField] private GameObject _tooltipPanel;
-    [SerializeField] private TMP_Text _name;
-    [SerializeField] private TMP_Text _desc;
-    [SerializeField] private TMP_Text _index;
-    [SerializeField] private InventoryEvents _events;
-
-    private InventorySlotUI _lastSlot;
-
-    #region MonoBehaviour
-    private void OnEnable()
+    public class InventoryTooltip : MonoBehaviour
     {
-        _events.OnSlotTooltip += Handle;
-        _events.OnClose += Close;
-    }
+        [SerializeField] private GameObject _inventoryPanel;
+        [SerializeField] private GameObject _tooltipPanel;
+        [SerializeField] private TMP_Text _name;
+        [SerializeField] private TMP_Text _desc;
+        [SerializeField] private TMP_Text _index;
+        [SerializeField] private InventoryEvents _events;
 
-    private void OnDisable()
-    {
-        _events.OnSlotTooltip -= Handle;
-        _events.OnClose -= Close;
-    }
-    #endregion
+        private InventorySlotUI _lastSlot;
 
-    private void Handle(InventorySlotUI slot)
-    {
-        if (!_inventoryPanel.activeInHierarchy)
+        #region MonoBehaviour
+        private void OnEnable()
         {
-            return;
-        }
-        if (slot == null || _name == null || _desc == null)
-        {
-            Debug.Log("Wow");
-            return;
-        }
-        if (_lastSlot != null && _lastSlot.Index == slot.Index)
-        {
-            Close();
-            _lastSlot = null;
-            return;
+            _events.OnSlotTooltip += Handle;
+            _events.OnClose += Close;
         }
 
-        _tooltipPanel.SetActive(true);
-        _name.text = slot.Data.ShowName;
-        _desc.text = slot.Data.Description;
-        _index.text = (slot.Index + 1).ToString();
+        private void OnDisable()
+        {
+            _events.OnSlotTooltip -= Handle;
+            _events.OnClose -= Close;
+        }
+        #endregion
 
-        _lastSlot = slot;
-    }
+        private void Handle(InventorySlotUI slot)
+        {
+            if (!_inventoryPanel.activeInHierarchy)
+            {
+                return;
+            }
+            if (slot == null || _name == null || _desc == null)
+            {
+                Debug.Log("Wow");
+                return;
+            }
+            if (_lastSlot != null && _lastSlot.Index == slot.Index)
+            {
+                Close();
+                _lastSlot = null;
+                return;
+            }
 
-    private void Close()
-    {
-        _tooltipPanel.SetActive(false);
+            _tooltipPanel.SetActive(true);
+            _name.text = slot.Data.ShowName;
+            _desc.text = slot.Data.Description;
+            _index.text = (slot.Index + 1).ToString();
+
+            _lastSlot = slot;
+        }
+
+        private void Close()
+        {
+            _tooltipPanel.SetActive(false);
+        }
     }
 }

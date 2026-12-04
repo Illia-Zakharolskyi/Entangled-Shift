@@ -1,4 +1,4 @@
-namespace EntangledShift.Systems.Building
+namespace EntangledShift.Runtime.Building
 {
     public interface IDestroyable
     {

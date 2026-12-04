@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BuildableItemData
   _id: door
   _showName: Door
-  _icon: {fileID: 21300000, guid: e257585dc0b01fc45a49bd080ba683f0, type: 3}
+  _icon: {fileID: 21300000, guid: 602b74ddd06922a479b3133864a41970, type: 3}
   _isStackable: 1
   _maxStackSize: 64
   _description: Door

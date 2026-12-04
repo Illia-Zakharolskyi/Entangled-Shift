@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace EntangledShift.Systems.Building
+namespace EntangledShift.Runtime.Building
 {
     public class WallPlacementHandler : PlacementHandler
     {

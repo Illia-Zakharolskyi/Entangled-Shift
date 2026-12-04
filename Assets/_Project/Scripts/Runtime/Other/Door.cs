@@ -1,8 +1,8 @@
 using DG.Tweening;
-using EntangledShift.Runtime.Systems;
+using EntangledShift.Runtime.Bootstrap;
 using UnityEngine;
 
-namespace EntangledShift
+namespace EntangledShift.Runtime.Item
 {
     public class Door : MonoBehaviour, IMainInteractable
     {

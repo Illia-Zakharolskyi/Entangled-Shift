@@ -1,3 +1,4 @@
+using EntangledShift.Runtime.Inventory;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -105,7 +106,6 @@ public class GameUIManager : MonoBehaviour
 
     public void OnInventoryOpen()
     {
-        if (_data.isChestOpen) return;
         inventoryPanel.SetActive(true);
         _inventoryEvents.InvokeOpen();
         gamePanel.SetActive(false);

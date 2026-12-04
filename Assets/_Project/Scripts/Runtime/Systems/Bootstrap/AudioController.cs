@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace EntangledShift.Runtime.Systems
+namespace EntangledShift.Runtime.Bootstrap
 {
     public class AudioController : MonoBehaviour
     {

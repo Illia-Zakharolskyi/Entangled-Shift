@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace EntangledShift.Systems.Building
+namespace EntangledShift.Runtime.Building
 {
     public class FoundationTrianglePlacementHandler : PlacementHandler
     {

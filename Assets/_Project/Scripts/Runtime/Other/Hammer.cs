@@ -1,11 +1,11 @@
-using EntangledShift.Runtime.Systems;
-using EntangledShift.Systems.Building;
+using EntangledShift.Runtime.Bootstrap;
+using EntangledShift.Runtime.Building;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace EntangledShift.Runtime
+namespace EntangledShift.Runtime.Item
 {
     public class Hammer : MonoBehaviour
     {
@@ -44,8 +44,8 @@ namespace EntangledShift.Runtime
             {
                 newTarget = _hit.transform;
                 var destroyable = newTarget.root.GetComponentInChildren<IDestroyable>();
-                _text.enabled = true;
-                _text.text = destroyable == null ? "" : $"{destroyable.Name}";
+                _text.enabled = destroyable == null ? false : true;
+                _text.text = destroyable == null ? "" : $"'R' to Destroy {destroyable.Name}";
 
                 if (Keyboard.current.rKey.wasPressedThisFrame)
                 {
@@ -53,7 +53,7 @@ namespace EntangledShift.Runtime
                     if (AudioController.Instance) AudioController.Instance.PlayOneShotSFXSound(_clip);
 
 
-                    destroyable.Destroy();
+                    destroyable?.Destroy();
 
                     return;
                 }
@@ -81,7 +81,7 @@ namespace EntangledShift.Runtime
             {
                 Destroy(obj);
             }
-            _text.enabled = false;
+            if (_text) _text.enabled = false;
         }
 
         private void CreateOutline(Transform target)

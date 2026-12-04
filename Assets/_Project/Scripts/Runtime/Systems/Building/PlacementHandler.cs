@@ -1,9 +1,11 @@
 using DG.Tweening;
+using EntangledShift.Runtime.Inventory;
+using EntangledShift.Runtime.Item;
 using UnityEngine;
 
-namespace EntangledShift.Systems.Building
+namespace EntangledShift.Runtime.Building
 {
-    public abstract class PlacementHandler : MonoBehaviour, IPlacementHandler, IAnimationable
+    public abstract class PlacementHandler : MonoBehaviour, IPlacementHandler
     {
         [Header("Base")]
         [SerializeField] protected BuildableItemData _data;

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BuildableItemData
   _id: wall
   _showName: WallAhhMoment
-  _icon: {fileID: 21300000, guid: cb7f334e2227a56469b1165108f82bab, type: 3}
+  _icon: {fileID: 21300000, guid: 29e5c3dc9c160b3448a54a3866580e91, type: 3}
   _isStackable: 1
   _maxStackSize: 64
   _description: Freaky ahh wall

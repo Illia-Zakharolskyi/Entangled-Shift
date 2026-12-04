@@ -1,8 +1,7 @@
-using EntangledShift.Systems.Building;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace EntangledShift
+namespace EntangledShift.Runtime.Building
 {
     public class DoorPlacementHandler : PlacementHandler
     {

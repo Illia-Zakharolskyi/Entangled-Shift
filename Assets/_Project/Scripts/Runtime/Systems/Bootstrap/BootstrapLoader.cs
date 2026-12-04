@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace EntangledShift.Runtime.Systems
+namespace EntangledShift.Runtime.Bootstrap
 {
     public class BootstrapLoader : MonoBehaviour
     {

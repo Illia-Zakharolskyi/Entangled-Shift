@@ -1,42 +1,46 @@
+using EntangledShift.Runtime.Inventory;
 using UnityEngine;
 
-[RequireComponent(typeof(BoxCollider))]
-public class WorldItem : MonoBehaviour, IMainInteractable
+namespace EntangledShift.Runtime.Item
 {
-    public ItemData Data { get; private set; }
-    public int Amount { get; private set; }
-
-    [SerializeField] private InventoryEvents _events;
-
-    public void Init(ItemData data, int amount, InventoryEvents events)
+    [RequireComponent(typeof(BoxCollider))]
+    public class WorldItem : MonoBehaviour, IMainInteractable
     {
-        Data = data;
-        Amount = amount;
-        _events = events;
+        public ItemData Data { get; private set; }
+        public int Amount { get; private set; }
+
+        [SerializeField] private InventoryEvents _events;
+
+        public void Init(ItemData data, int amount, InventoryEvents events)
+        {
+            Data = data;
+            Amount = amount;
+            _events = events;
+        }
+
+        public string GetPrompt()
+        {
+            return "'E' Pick Up";
+        }
+
+        public void MainInteract()
+        {
+            _events.InvokeItemAdd(Data, Amount);
+
+            Destroy(this.gameObject);
+        }
     }
 
-    public string GetPrompt()
+    public interface IMainInteractable
     {
-        return "'E' Pick Up";
+        string GetPrompt();
+        void MainInteract();
     }
 
-    public void MainInteract()
+    public interface IItemContainer
     {
-        _events.InvokeItemAdd(Data, Amount);
-
-        Destroy(this.gameObject);
+        InventorySlot GetSlot(int index);
+        void UpdateSlot(int index);
+        void RemoveItemIndex(int index);
     }
-}
-
-public interface IMainInteractable
-{
-    string GetPrompt();
-    void MainInteract();
-}
-
-public interface IItemContainer
-{
-    InventorySlot GetSlot(int index);
-    void UpdateSlot(int index);
-    void RemoveItemIndex(int index);
 }

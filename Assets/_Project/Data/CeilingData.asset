@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BuildableItemData
   _id: ceiling
   _showName: Ceiling
-  _icon: {fileID: 21300000, guid: 5f376619d3850b5418ddaf503c47aee8, type: 3}
+  _icon: {fileID: 21300000, guid: e12671aac94c52e42aaee09a5becd8b7, type: 3}
   _isStackable: 1
   _maxStackSize: 64
   _description: 

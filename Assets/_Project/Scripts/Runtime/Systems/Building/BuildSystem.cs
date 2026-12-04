@@ -1,12 +1,14 @@
-using EntangledShift.Runtime.Systems;
+using EntangledShift.Runtime.Bootstrap;
+using EntangledShift.Runtime.Inventory;
+using EntangledShift.Runtime.Item;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
-namespace EntangledShift.Systems.Building
+namespace EntangledShift.Runtime.Building
 {
     public class BuildSystem : MonoBehaviour
     {
         [Header("References")]
-        [SerializeField] private InventoryData _inventoryData;
         [SerializeField] private InventoryEvents _inventoryEvents;
         [SerializeField] private Camera _mainCamera;
         [SerializeField] private AudioClip _clip;
@@ -48,7 +50,7 @@ namespace EntangledShift.Systems.Building
 
         private void CheckActiveSlot()
         {
-            ItemData activeSlotData = _inventoryData.activeSlot.item;
+            ItemData activeSlotData = Inventory.Inventory.Slots[Inventory.Inventory.CurrentSlotIndex].item;
 
             if (activeSlotData is not BuildableItemData)
             {
@@ -119,7 +121,7 @@ namespace EntangledShift.Systems.Building
             // Apply final placement state (position, socket snap, and valid/invalid color)
             UpdatePreview(hit, canPlace);
 
-            if (canPlace && Input.GetMouseButtonDown(0))
+            if (canPlace && Input.GetMouseButtonDown(0) && !EventSystem.current.IsPointerOverGameObject())
             {
                 ExecuteBuild();
             }

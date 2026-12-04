@@ -4,9 +4,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 
-namespace EntangledShift.Runtime.Other
+namespace EntangledShift.Runtime.Player
 {
-
     public class PlayerController : MonoBehaviour
     {
         [Header("Player Settings")]
