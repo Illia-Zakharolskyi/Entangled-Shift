@@ -119,6 +119,51 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &96462735
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 96462737}
+  - component: {fileID: 96462736}
+  m_Layer: 0
+  m_Name: MainMenu
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &96462736
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 96462735}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11ea9630b3870234cae38b8ac7a5157c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EntangledShift.MainMenu
+  mainMixer: {fileID: 24100000, guid: b7b0b34e97b9ebb4e833801e51d58991, type: 2}
+--- !u!4 &96462737
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 96462735}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 658.318, y: 39.89602, z: 734.3913}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &110345284
 GameObject:
   m_ObjectHideFlags: 0
@@ -1415,6 +1460,7 @@ MonoBehaviour:
   masterVolumeSlider: {fileID: 456184810}
   sfxVolumeSlider: {fileID: 1716005740}
   musicVolumeSlider: {fileID: 525100659}
+  uiVolumeSlider: {fileID: 0}
 --- !u!114 &327928428
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10583,3 +10629,4 @@ SceneRoots:
   - {fileID: 1668901543}
   - {fileID: 115192064}
   - {fileID: 1693426180}
+  - {fileID: 96462737}

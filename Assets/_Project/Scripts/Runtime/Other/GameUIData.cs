@@ -4,4 +4,5 @@ using UnityEngine;
 public class GameUIData : ScriptableObject
 {
     public bool isChestOpen;
+    public bool isQuestPanelOpen;
 }

@@ -87,7 +87,11 @@ namespace EntangledShift.Runtime.Inventory
         #region Drag & Drop, Click
         public void OnPointerClick(PointerEventData eventData)
         {
-            if (eventData.button == PointerEventData.InputButton.Right && _data != null)
+            if (eventData.clickCount == 2 && eventData.button == PointerEventData.InputButton.Left && Container is InventorySystem)
+            {
+                _events.InvokeSlotDoubleClick(this);
+            }
+            else if (eventData.clickCount == 1 && eventData.button == PointerEventData.InputButton.Left)
             {
                 _events.InvokeSlotTooltip(this);
             }

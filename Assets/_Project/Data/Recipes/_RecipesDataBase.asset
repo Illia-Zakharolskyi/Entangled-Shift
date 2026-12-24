@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ca55ee9f92d3a2469471bb3e7e8929e, type: 3}
+  m_Name: _RecipesDataBase
+  m_EditorClassIdentifier: Assembly-CSharp::EntangledShift.Runtime.Inventory.RecipesDataBase
+  <Recipes>k__BackingField:
+  - {fileID: 11400000, guid: ecbb5dcddf564474299c9a2a222e99ae, type: 2}
+  - {fileID: 11400000, guid: d9109660ad047434aa3521c24831f076, type: 2}
+  - {fileID: 11400000, guid: 45f2b57adb6935246b01bd57eb8c541b, type: 2}
+  - {fileID: 11400000, guid: e0d69409ce57aca469fd74164c60150a, type: 2}
+  - {fileID: 11400000, guid: d36ddb6c87ec25240bcf7d1cc0e0dabb, type: 2}
+  - {fileID: 11400000, guid: ee36dabf5f7fb9a4390c9f4122c3db73, type: 2}
+  - {fileID: 11400000, guid: 35c5bf558fe06d0458faaa3a017ac502, type: 2}
+  - {fileID: 11400000, guid: f9db5c5acc36c1e42ba098f662112884, type: 2}

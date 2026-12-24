@@ -22,6 +22,8 @@ public class EventReader : MonoBehaviour
         _events.OnUnPause += OnPauseClose;
         _events.OnChestOpen += OnChestOpen;
         _events.OnChestClose += OnChestClose;
+        _events.OnQuestPanelOpen += OnQuestPanelOpen;
+        _events.OnQuestPanelClose += OnQuestPanelClose;
     }
 
     private void OnDisable()
@@ -36,15 +38,12 @@ public class EventReader : MonoBehaviour
 
     private void OnInventoryOpen()
     {
-        if (_look != null)
-        {
-            _look.OnCursorUnlock();
-        }
+        _look.OnCursorUnlock();
     }
 
     private void OnInventoryClose()
     {
-        if (_look != null && !_data.isChestOpen)
+        if (!_data.isChestOpen)
         {
             _look.OnCursorLock();
         }
@@ -54,94 +53,51 @@ public class EventReader : MonoBehaviour
     {
         _data.isChestOpen = true;
         _events.InvokeInventoryOpen();
-        if (_look != null)
-        {
-            _look.OnCursorUnlock();
-            _look.enabled = false;
-        }
-
-        if (_controller != null)
-        {
-            _controller.enabled = false;
-        }
-        if (_system != null)
-        {
-            _system.BuildingEnabled = false;
-        }
+        _look.OnCursorUnlock();
+        _look.enabled = false;
+        _controller.enabled = false;
+        _system.BuildingEnabled = false;
     }
 
     private void OnChestClose()
     {
         _data.isChestOpen = false;
         _events.InvokeInventoryClose();
-        if (_look != null)
-        {
-            _look.OnCursorLock();
-            _look.enabled = true;
-        }
-
-        if (_controller != null)
-        {
-            _controller.enabled = true;
-        }
-
-        if (_system != null)
-        {
-            _system.BuildingEnabled = true;
-        }
+        _look.OnCursorLock();
+        _look.enabled = true;
+        _controller.enabled = true;
+        _system.BuildingEnabled = true;
     }
 
     private void OnPauseOpen()
     {
-        if (_system != null)
-        {
-            _system.BuildingEnabled = false;
-        }
+        _system.BuildingEnabled = false;
+        _look.OnCursorUnlock();
+        _look.enabled = false;
+        _controller.enabled = false;
+        _manager.enabled = false;
 
-        if (_look != null && _look.enabled == true)
-        {
-            _look.OnCursorUnlock();
-
-            _look.enabled = false;
-            if (_controller != null)
-            {
-                _controller.enabled = false;
-            }
-
-            _manager.enabled = false;
-        }
     }
 
     private void OnPauseClose()
     {
-        if (_look != null)
-        {
-            _look.enabled = true;
-        }
+        _look.enabled = true;
+        _controller.enabled = true;
+        _manager.enabled = true;
+        _inventory.enabled = true;
+        _system.BuildingEnabled = true;
+        _look.OnCursorLock();
+    }
 
-        if (_controller != null)
-        {
-            _controller.enabled = true;
-        }
+    private void OnQuestPanelOpen()
+    {
+        _look.OnCursorUnlock();
+        _data.isQuestPanelOpen = true;
+    }
 
-        if (_manager != null)
-        {
-            _manager.enabled = true;
-        }
-
-        if (_inventory != null)
-        {
-            _inventory.enabled = true;
-        }
-
-        if (_system != null)
-        {
-            _system.BuildingEnabled = true;
-        }
-
-        if (_look != null)
-        {
-            _look.OnCursorLock();
-        }
+    private void OnQuestPanelClose()
+    {
+        _look.OnCursorLock();
+        _data.isQuestPanelOpen = false;
     }
 }

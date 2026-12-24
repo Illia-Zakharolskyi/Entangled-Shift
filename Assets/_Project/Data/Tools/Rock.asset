@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: beacade9d875c7043b067d3cb28c5c54, type: 3}
+  m_Name: Rock
+  m_EditorClassIdentifier: Assembly-CSharp::EntangledShift.Runtime.Item.ItemData
+  _id: rock
+  _showName: Rock
+  _icon: {fileID: 21300000, guid: 5febc01772218de4e95a69bf3bbe5dac, type: 3}
+  _isStackable: 0
+  _maxStackSize: 0
+  _description: Rock Rock! used to break trees and gain its materials
+  _prefabToEquip: {fileID: 940399502466000213, guid: 8c37e37fd11d70b489067c788e86c5b1, type: 3}
+  _prefabToDrop: {fileID: 2408833665085190653, guid: ff00f3d4614940647876c63152c3887f, type: 3}

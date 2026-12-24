@@ -74,6 +74,11 @@ namespace EntangledShift.Runtime.Building
                     Destroy(gameObject);
                 });
         }
+
+        public string GetMessage()
+        {
+            return $"{Data.ShowName}\n---------\n{Data.Description}";
+        }
     }
 
     public enum StructureType

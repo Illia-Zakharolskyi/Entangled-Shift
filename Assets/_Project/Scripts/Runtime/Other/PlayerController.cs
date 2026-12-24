@@ -1,7 +1,9 @@
 // UnityEngine using directives
 // Project Common using directives
+using EntangledShift.Runtime.Bootstrap;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.VFX;
 
 
 namespace EntangledShift.Runtime.Player
@@ -15,6 +17,10 @@ namespace EntangledShift.Runtime.Player
         [SerializeField] private float jumpForce = 6f;
 
         [Header("References Settings")]
+        [SerializeField] private AudioClip _walkClip;
+        [SerializeField] private float _delay = 0.3f;
+        [SerializeField] private VisualEffect _effect;
+        [SerializeField] private float _delayBetweenStepsEffect = 0.75f;
 
         [Header("SphereCast Settings")]
         [SerializeField] private float sphereCastRadius = 0.5f;
@@ -25,6 +31,8 @@ namespace EntangledShift.Runtime.Player
 
         private Rigidbody rb;
         private Actions _action;
+        private const string EventName = "OnStep";
+        private float _lastStepTime = -999f; // so the first step will work
 
         // Lifecycle Methods
         private void Awake()
@@ -46,7 +54,7 @@ namespace EntangledShift.Runtime.Player
 
         private void FixedUpdate()
         {
-            _ = IsGrounded();
+            bool isGrounded = IsGrounded();
 
             Vector2 move = _action.Player.Move.ReadValue<Vector2>();
 
@@ -54,6 +62,25 @@ namespace EntangledShift.Runtime.Player
             float z = move.y;
 
             float speedZ = z > 0 ? forwardSpeed : backwardSpeed;
+
+            if (x != 0 || z != 0)
+            {
+                if (Time.time - _lastStepTime > _delayBetweenStepsEffect)
+                {
+                    _lastStepTime = Time.time;
+                    _effect.SendEvent(EventName);
+                }
+
+                if (AudioController.Instance && !AudioController.Instance.SFXLooped)
+                {
+                    AudioController.Instance.PlaySFXLoop(_walkClip, _delay);
+                }
+            }
+            else
+            {
+                if (AudioController.Instance)
+                    AudioController.Instance.StopSFXLoop();
+            }
 
             Vector3 movement = new(x * strafeSpeed, 0, z * speedZ);
             movement = transform.TransformDirection(movement);

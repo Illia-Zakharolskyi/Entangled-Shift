@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad97c059e48ce83418092d1672f6aa51, type: 3}
+  m_Name: TestCollectionQuesto
+  m_EditorClassIdentifier: Assembly-CSharp::EntangledShift.Runtime.Quest.QuestCollectionData
+  <Name>k__BackingField: Quest je kollektion
+  <Id>k__BackingField: quest_je_kollektion
+  <Type>k__BackingField: 1
+  <Description>k__BackingField: Collection lection to declaration
+  <QuestBackground>k__BackingField: {fileID: 21300000, guid: f90eb0ed63a0aed4ca204eef075f5c35, type: 3}
+  <ItemsToCollect>k__BackingField:
+  - Data: {fileID: 11400000, guid: 318f74cf3f27ccb469f707c0542a03f3, type: 2}
+    Amount: 1
+    CurrentAmount: 1
+  <Reward>k__BackingField:
+  - Data: {fileID: 11400000, guid: 318f74cf3f27ccb469f707c0542a03f3, type: 2}
+    Amount: 2
+    CurrentAmount: 0

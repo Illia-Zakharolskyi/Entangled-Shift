@@ -19,12 +19,14 @@ namespace EntangledShift.Runtime.Inventory
         {
             _events.OnSlotTooltip += Handle;
             _events.OnClose += Close;
+            _events.OnSlotDoubleClick += OnDoubleClick;
         }
 
         private void OnDisable()
         {
             _events.OnSlotTooltip -= Handle;
             _events.OnClose -= Close;
+            _events.OnSlotDoubleClick -= OnDoubleClick;
         }
         #endregion
 
@@ -46,6 +48,12 @@ namespace EntangledShift.Runtime.Inventory
                 return;
             }
 
+
+            if (slot.Data == null)
+            {
+                Close();
+                return;
+            }
             _tooltipPanel.SetActive(true);
             _name.text = slot.Data.ShowName;
             _desc.text = slot.Data.Description;
@@ -57,6 +65,11 @@ namespace EntangledShift.Runtime.Inventory
         private void Close()
         {
             _tooltipPanel.SetActive(false);
+        }
+
+        private void OnDoubleClick(InventorySlotUI slot)
+        {
+            Close();
         }
     }
 }

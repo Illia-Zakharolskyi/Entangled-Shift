@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 namespace EntangledShift.Runtime.Bootstrap
@@ -13,6 +14,8 @@ namespace EntangledShift.Runtime.Bootstrap
         [SerializeField] private AudioSource uiSource;
 
         public static AudioController Instance;
+        public bool SFXLooped;
+        private Coroutine _sfxLoopRoutine;
 
         private void Awake()
         {
@@ -21,7 +24,7 @@ namespace EntangledShift.Runtime.Bootstrap
                 Destroy(gameObject);
                 return;
             }
-
+            SFXLooped = false;
             Instance = this;
             DontDestroyOnLoad(gameObject);
         }
@@ -49,6 +52,46 @@ namespace EntangledShift.Runtime.Bootstrap
         public void PlayOneShotUISound(AudioClip clip)
         {
             uiSource.PlayOneShot(clip);
+        }
+
+        public void PlaySFXLoop(AudioClip clip, float delay = 0f)
+        {
+            if (SFXLooped || clip == null) return;
+            SFXLooped = true;
+            _sfxLoopRoutine = StartCoroutine(SFXLoopRoutine(clip, delay));
+        }
+
+        private IEnumerator SFXLoopRoutine(AudioClip clip, float delay)
+        {
+            sfxSource.clip = clip;
+            sfxSource.loop = false; //the repeat is done by this routine, so there can be a pause between repeats
+
+            while (true)
+            {
+                float pitch = Random.Range(_minSFXPitch, _maxSFXPitch);
+                sfxSource.pitch = pitch;
+                sfxSource.Play();
+
+                //the real playback time depends on the pitch
+                yield return new WaitForSeconds(clip.length / Mathf.Max(Mathf.Abs(pitch), 0.01f) + delay);
+            }
+        }
+
+        public void StopSFXLoop()
+        {
+            if (!SFXLooped) return;
+            SFXLooped = false;
+
+            if (_sfxLoopRoutine != null)
+            {
+                StopCoroutine(_sfxLoopRoutine);
+                _sfxLoopRoutine = null;
+            }
+        }
+
+        private void OnEnable()
+        {
+            StopSFXLoop();
         }
     }
 }

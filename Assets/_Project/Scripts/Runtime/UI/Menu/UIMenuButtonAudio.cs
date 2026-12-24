@@ -41,7 +41,7 @@ namespace EntangledShift.Runtime.UI.Menu
                 return;
             }
 
-            AudioController.Instance.PlayOneShotSFXSound(_hoverClip);
+            AudioController.Instance.PlayOneShotUISound(_hoverClip);
         }
 
         public void PlayClick()
@@ -52,7 +52,7 @@ namespace EntangledShift.Runtime.UI.Menu
                 return;
             }
 
-            AudioController.Instance.PlayOneShotSFXSound(_clickClip);
+            AudioController.Instance.PlayOneShotUISound(_clickClip);
         }
     }
 }
